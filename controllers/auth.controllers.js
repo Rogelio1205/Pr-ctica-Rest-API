@@ -1,5 +1,5 @@
 import {connectDB} from '../utils/db.js'
-import CryptoJS from 'crypto-js'
+import { comparePassword } from '../utils/hash.js' 
 
 export const login = async (req, res) => {
     const client = await connectDB()
@@ -15,7 +15,7 @@ export const login = async (req, res) => {
     }
 
     const usuario = resultado.rows[0]
-    const hashInput = CryptoJS.MD5(password).toString()
+    const esValido = comparePassword(password, usuario.password) 
 
     if (hashInput !== usuario.password) {
         res.status(401).json({ok: false, mensaje: 'Credenciales incorrectas'})
